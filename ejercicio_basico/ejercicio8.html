@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Básico | Componentes simples</title>
+    <!-- React y ReactDOM (CDN) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Bloque informativo original (se mantiene igual, con los puntos sobre estilos en React) -->
+    <div style="max-width: 900px; margin: 0 auto 20px auto;">
+        <p>Hay varias formas de aplicar estilos en React:</p>
+        <ul>
+            <li><strong>CSS Clásico:</strong> Archivos .css separados. Usas className en JSX</li>
+            <li><strong>Estilos en Línea (Inline Styles):</strong> Objetos JavaScript que se aplican directamente al elemento usando la prop style. Las propiedades se escriben en camelCase.</li>
+            <li><strong>CSS Modules:</strong> Archivos CSS con nombres de clase generados automaticamente para evitar conflictos.</li>
+            <li><strong>Librerias Css-in-JS:</strong> Como Styled Components o Emotion, que permiten escribir CSS directamente en tu codigo JavaScript/JSX.</li>
+        </ul>
+        <p>Ejemplo de Estilos en Línea y CSS Clásico (requiere configuración de build para archivos <strong>.css</strong>):</p>
+        <hr />
+        <p><strong> Proyecto práctico básico: Header + ProductList + ProductCard + Footer</strong></p>
+    </div>
+
+    <!-- Punto de montaje de React -->
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // 1. Componente Header: muestra el título de la aplicación
+        function Header() {
+            return (
+                <header className="header">
+                    <h1>Mi Tienda React</h1>
+                    <p>Componentes básicos</p>
+                </header>
+            );
+        }
+
+        // 2. Componente ProductCard: muestra nombre y precio de un producto
+        function ProductCard({ name, price }) {
+            return (
+                <div className="product-card">
+                    <div className="product-name">{name}</div>
+                    <div className="product-price">${price}</div>
+                </div>
+            );
+        }
+
+        // 3. Componente ProductList: usa varios ProductCard
+        function ProductList() {
+            // Lista de productos de ejemplo (simple)
+            const products = [
+                { id: 1, name: "Laptop", price: 850 },
+                { id: 2, name: "Mouse", price: 25 },
+                { id: 3, name: "Teclado", price: 45 },
+                { id: 4, name: "Impresora Laser", price: 450},
+            ];
+
+            return (
+                <div>
+                    <div className="product-list">
+                        {products.map(product => (
+                            <ProductCard 
+                                key={product.id}
+                                name={product.name}
+                                price={product.price}
+                            />
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // 4. Componente Footer: información de copyright
+        function Footer() {
+            const currentYear = new Date().getFullYear();
+            return (
+                <footer className="footer">
+                    <p>&copy; {currentYear} Mi Tienda React - Todos los derechos reservados.</p>
+                </footer>
+            );
+        }
+
+        // 5. Componente App: ensambla todo
+        function App() {
+            return (
+                <div className="app">
+                    <Header />
+                    <ProductList />
+                    <Footer />
+                </div>
+            );
+        }
+
+        // Renderizar la aplicación
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>

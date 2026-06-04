@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>crear componentes en react</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <p>
+        Los componentes son el corazón de react.
+        son funciones (o clases) que devuelven elementos de react (JSX).
+        permiten dividir la UI en piezzas independientes y reutilizables.
+    </p>
+    <p>
+        Hay dos tipos principles (históricamente):
+        Componentes de clase y componentes funcionales.
+        en React moderno, los componentes Funcionles con hooks son el enfoque recomendado. 
+    </p>
+
+    <p>
+        Los props son las propiedades o atributos del elemento
+    </p>
+    <div id="root"></div>
+    <script type="text/babel">
+        // Esto es un componente funcional simple 
+        function mensajeBienvenida() {
+            return (
+                <h2>Bienvenido a mi sitio WEB!!!</h2>
+            );
+        }
+        // Otro componente 
+        function Saludo(props) {
+            return (
+                <h1>Hola {props.name}</h1>
+            );
+        }
+
+        function App() {
+            return (
+            <div>
+                <h1>Mi aplicacion con componentes</h1>
+                <mensajeBienvenida/> {/* Usamos el componente */}
+                <Saludo name="Usuario" /> {/* Le pasamos una 'prop' llamada 'name' */}
+                <Saludo name="Invitado" /> {/* Reutilizamos el componente con otra prop */}
+            </div>
+            );
+        }
+
+        const container =document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />)
+    </script>
+</body>
+</html>

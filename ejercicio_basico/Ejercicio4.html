@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSX desde cero</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <p>JSX (JavaScript XML) es una extensión de sintaxis para JavaScript que parece HTML.
+        Es la forma preferida de escribir React porque hace que la estructura de la UI
+        sea mucho más legible. Babel transpilará tu codigo JSX a llamadas <strong>React.createElement</strong>.
+    </p>
+    <p>Reglas clave de JSX:</p>
+    <ul>
+        <li><strong>Similar a HTML/XML:</strong>Representa la estructura de la UI.</li>
+        <li><strong>Un solo modo raiz:</strong>Todo el JSX debe estar envuelto en un solo elemento padre (div, '<>', etc.).></li>
+        <li><strong> Atributos en CamelCase:</strong>Atributos HTML como <strong>Class</strong> Se convierten en <strong>className</strong>, <strong>for</strong> en <strong>htmlFor</strong>.</li>
+        <li><strong>Expresiones Java Script con '{}':</strong> Puedes insertar variables,expresiones o llamadas a funciones dentro de JSX usando llaves.</li>
+    </ul>
+    <p>Ejemplos en JSX (equivalentes a los anteriores)</p>
+        <div id="root"></div>
+    <script type="text/babel">
+        const miElemento = <p>Hola, soy un elemento de React escrito en JSX!</p>;
+        
+        const miElementoConAtributos = <a href="https://www.react.org" target="_blank">Visita mi sitio web</a>;
+
+        const miFragmento = (
+            <>
+                <p>Primer párrafo</p>
+                <p>Segundo párrafo</p>
+            </>
+        );
+
+        const nombre = "React";
+        const elementoSaludo = <h1>Hola, {nombre}!</h1>;
+
+        const a = 5;
+        const b = 10;
+        const elementoOperacion = <p>La suma de {a} y {b} es {a + b}.</p>;
+
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(
+            <div>
+                {miElemento}
+                {miElementoConAtributos}
+                {miFragmento}
+                {elementoSaludo}
+                {elementoOperacion}
+            </div>
+        );
+
+    </script>
+</body>
+</html>

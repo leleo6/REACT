@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilos en React</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <p>Hay varias formas de aplicar estilos en React:</p>
+    <ul>
+        <li>
+            <strong>CSS Clásico:</strong> Archivos .css separados. Usas className en JSX
+        </li>
+        <li>
+            <strong>Estilos en Línea (Inline Styles): </strong>Objetos JavaScript que se aplican directamente al elemento usando la prop style. Las propiedades se escriben en camelCase.
+        </li>
+        <li>
+            <strong>CSS Modules:</strong> Archivos CSS con nombres de clase generados automaticamente para evitar conflictos.
+        </li>
+        <li>
+            <strong>Librerias Css-in-JS:</strong> Como Styled Components o Emotion, que permiten escribir CSS directamente en tu codigo JavaScript/JSX.
+        </li>
+    </ul>
+    <p>Ejemplo de Estilos en Línea y CSS Clásico
+        (requiere configuración de build para archivos <strong>.css</strong>):
+    </p>
+    <div id="root"></div>
+    <script type="text/babel">
+        const myStyle = {
+            color: 'purple',
+            fontSize: '20px',
+            padding: '10px',
+            border: '1px solid blue',
+            borderRadius: '5px'
+        };
+
+        function StyleParagraphInline() {
+            return (
+                <p style={myStyle}>
+                    Este párrafo tiene estilos en línea.
+                </p>
+            );
+        }
+
+    const container = document.getElementById('root');
+    const root = ReactDOM.createRoot(container);
+    root.render(< StyleParagraphInline />);
+    </script>
+</body>
+</html>

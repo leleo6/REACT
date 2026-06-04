@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragment</title>
+    <!-- Scripts de React, ReactDOM y Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <p>Si quieres renderizar varios elementos hermanos (por ejemplo, 2 parrafos) sin envolverlos en un <strong>div</strong> extra en el DOM final, usas un Fragment.</p>
+    <div id="root"></div> <!-- Contendedor donde se renderizará la aplicación React -->
+    <script type="text/babel">
+        const miFragmento = React.createElement(
+            React.Fragment, // Se usa React Fragment
+            null,
+            React.createElement('p', null, 'Primer parrafo '),
+            React.createElement('p', null, 'Segundo parrafo '),
+        );
+
+        const contenedor = document.getElementById('root');
+        const root = ReactDOM.createRoot(contenedor);
+        root.render(miFragmento);
+    </script>
+</body>
+</html>

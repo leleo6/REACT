@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primer REACT con CDN</title>
+    <!-- Scripts de React, ReactDOM y Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script> <!-- React (La libreria principal) -->
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> <!-- ReactDOM (Para interactuar con el DOM) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script> <!-- Babel (Para entender JSX) --> 
+</head>
+<body>
+    <div id="root"></div> <!-- Contenedor donde se renderizará la aplicacion React-->
+    <script type="text/babel">
+        // Aqui escribo el codigo React usando JSX
+        // Crear un elemento de parrafo
+        const miElemento = React.createElement( // React Elements solo puede tener un único nodo raiz 
+            'p'             // Tipo de elementos 
+            , null          // No hay propiedades o atributos adicionales para el elemento 
+            , 'Hola, soy un elemento de React!' // Contendido del elemento (el texto que se )
+        );
+
+        // Encontrar el elemento en el DOM
+        const contenedor= document.getElementById('root');
+
+        // Crear una raiz React
+        const root = ReactDOM.createRoot(contenedor);
+
+        // Renderizar el elemento en la raiz
+        root.render(miElemento);
+    </script>
+</body>
+</html>

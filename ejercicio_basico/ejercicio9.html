@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reutilizacion de componentes: Props</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        function SaludoUsuario(nombre) {
+            return (
+                <h2>Hola {nombre.usuario}, Bienvendio</h2>
+            );
+        }
+
+        function App() {
+            const usuarioSistema = "Diomedes";
+            const usuarioInvitado = "Octavio";
+
+            return (
+                <div>
+                    <SaludoUsuario usuario={usuarioSistema} />
+                    <SaludoUsuario usuario={usuarioInvitado} />
+                    <SaludoUsuario usuario="Homero" />
+                </div>
+            );
+        }
+
+        // Renderizar la aplicación
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>

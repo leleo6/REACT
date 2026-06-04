@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primer App</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        // Defino un componente principal llamado App
+        // Por ahora, es una funcion que devuelve JSX 
+        function App() {
+            const titulo = "Mi primera aplicación React"; // Aqui puedo usar js para definir variables
+            return (
+                <div>
+                    <h1>{titulo}</h1> {/* Uso la variable titulo dentro del JSX */}
+                    <p>!Hola, mundo! Esta es mi primera aplicacion React.</p>
+                </div>
+            );
+        }
+        // Obtengo el contenedor DOM donde quiero renderizar mi aplicaion
+        const contenedor = document.getElementById('root');
+        // Creo una raíz React y renderizo el componente App dentro de ella
+        const root = ReactDOM.createRoot(contenedor);
+        //Renderizo el componente App en la Raíz
+        root.render(<App />); // Uso JSX para renderizar el componente App, lo que es equivalente a root.render(React)
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sin React</title>
+</head>
+<body>
+    <div id="root"></div>
+    <button id="miBoton">Click aqui</button>
+    <p id="miTexto"></p>
+
+    <script>
+        const button = document.getElementById('miBoton')
+        const text = document.getElementById('miTexto')
+        let count = 0; //Variable para contar los clicks
+
+        //Añado listen para el evento click del botón
+        button.addEventListener('click', () => {
+            count++; //Incrementa el contador cada vex que se hace click
+            text.textContent = `Has hecho click ${count} veces`; //Actualiza el texto con el numero cliks
+            console.log(`Boton clickeado ${count} veces`)
+        });
+    </script>
+</body>
+</html>
