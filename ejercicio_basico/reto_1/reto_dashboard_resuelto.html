@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard ADSO - Solución</title>
+    <!-- DaisyUI + TailwindCSS para estilos gráficos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet" type="text/css" />
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-base-200 min-h-screen">
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Contenedor único donde se renderizará el Dashboard -->
+        <div id="dashboard-root" class="p-6 bg-base-100 rounded-2xl shadow-2xl border border-base-300 min-h-[500px]"></div>
+    </div>
+
+    <!-- CÓDIGO DE LA SOLUCIÓN -->
+    <script type="text/babel">
+        // 1. Componente MyButton (Reutilizable)
+        function MyButton({ onClick, label, variant = "primary", className = "" }) {
+            let btnClass = "btn btn-sm ";
+            if (variant === "primary") btnClass += "btn-primary text-white";
+            else if (variant === "secondary") btnClass += "btn-secondary text-white";
+            else if (variant === "outline") btnClass += "btn-outline";
+            else if (variant === "error") btnClass += "btn-error";
+            else btnClass += "btn-ghost";
+
+            return (
+                <button className={`${btnClass} ${className}`} onClick={onClick}>
+                    {label}
+                </button>
+            );
+        }
+
+        // 2. Componente WarningMessage (Lógica de renderizado condicional con booleanos)
+        function WarningMessage({ show, message }) {
+            if (!show) return null;
+            return (
+                <div className="alert alert-warning shadow-lg my-3 border border-warning/30 animate-pulse">
+                    <div className="flex items-start gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6 text-warning-content" fill="none" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <span className="font-semibold text-warning-content">{message}</span>
+                    </div>
+                </div>
+            );
+        }
+
+        // 3. Componente CustomCard (Composición avanzada con props JSX)
+        function CustomCard({ title, content, className = "" }) {
+            return (
+                <div className={`card bg-base-100 shadow-xl border border-base-300 ${className}`}>
+                    <div className="card-body">
+                        <h2 className="card-title text-secondary font-bold border-b pb-2 mb-2">{title}</h2>
+                        <div>{content}</div>
+                    </div>
+                </div>
+            );
+        }
+
+        // 4. Componente MetricCard (Estilos en línea con objetos camelCase e interactividad)
+        const baseCardStyle = {
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '1rem',
+            padding: '1.25rem',
+            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+            cursor: 'pointer',
+            transition: 'all 0.2s ease-in-out'
+        };
+
+        const titleStyle = {
+            fontSize: '0.85rem',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            color: '#64748b',
+            fontWeight: '600'
+        };
+
+        const valueStyle = {
+            fontSize: '2rem',
+            fontWeight: '800',
+            color: '#0f172a',
+            margin: '0.25rem 0'
+        };
+
+        function MetricCard({ title, value, footer, statusColor = '#3b82f6', onClick }) {
+            const [hover, setHover] = React.useState(false);
+
+            const activeStyle = {
+                ...baseCardStyle,
+                borderColor: hover ? statusColor : '#e2e8f0',
+                transform: hover ? 'translateY(-3px)' : 'translateY(0px)',
+                boxShadow: hover ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)' : baseCardStyle.boxShadow
+            };
+
+            const lineStyle = {
+                height: '4px',
+                backgroundColor: statusColor,
+                borderRadius: '9999px',
+                marginTop: '0.5rem',
+                width: '40px'
+            };
+
+            return (
+                <div 
+                    style={activeStyle}
+                    onMouseEnter={() => setHover(true)}
+                    onMouseLeave={() => setHover(false)}
+                    onClick={onClick}
+                >
+                    <div style={titleStyle}>{title}</div>
+                    <div style={valueStyle}>{value}</div>
+                    <div style={lineStyle}></div>
+                    <p className="text-xs text-gray-500 mt-2 font-medium">{footer}</p>
+                </div>
+            );
+        }
+
+        // 5. Componente LoginScreen (Formulario con validación simulada)
+        function LoginScreen({ onLogin }) {
+            const [username, setUsername] = React.useState("");
+            const [password, setPassword] = React.useState("");
+            const [loginError, setLoginError] = React.useState(false);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                // Validar credenciales (admin / 1234)
+                if (username === "admin" && password === "1234") {
+                    setLoginError(false);
+                    onLogin();
+                } else {
+                    setLoginError(true);
+                }
+            };
+
+            return (
+                <div className="hero min-h-[400px] bg-base-100 rounded-box p-4">
+                    <div className="hero-content flex-col w-full max-w-md">
+                        <div className="text-center mb-4">
+                            <h2 className="text-3xl font-extrabold text-primary flex items-center justify-center gap-2">
+                                <span>🔐</span> Portal ADSO
+                            </h2>
+                            <p className="py-2 text-sm text-gray-600 font-medium">Inicia sesión para acceder al Dashboard</p>
+                        </div>
+                        <div className="card w-full shadow-2xl bg-base-100 border border-base-200">
+                            <form className="card-body" onSubmit={handleSubmit}>
+                                <WarningMessage 
+                                    show={loginError} 
+                                    message="⚠️ Error: Credenciales incorrectas. Pista: admin / 1234" 
+                                />
+                                
+                                <div className="form-control">
+                                    <label className="label">
+                                        <span className="label-text font-bold text-gray-700">Usuario</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        placeholder="Ingresa 'admin'" 
+                                        className="input input-bordered w-full font-medium" 
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
+                                        required 
+                                    />
+                                </div>
+                                <div className="form-control mt-2">
+                                    <label className="label">
+                                        <span className="label-text font-bold text-gray-700">Contraseña</span>
+                                    </label>
+                                    <input 
+                                        type="password" 
+                                        placeholder="Ingresa '1234'" 
+                                        className="input input-bordered w-full font-medium" 
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        required 
+                                    />
+                                </div>
+                                <div className="form-control mt-6">
+                                    <button type="submit" className="btn btn-primary w-full text-white font-bold text-base">
+                                        Ingresar al Sistema
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // 6. Componente Dashboard (Logueado - Métricas, Listas con map, Fragment, Gráficos y Eventos)
+        function Dashboard({ onLogout }) {
+            // Actividades utilizando .map y fragment
+            const actividadesRecientes = [
+                { id: 1, hora: "08:30 AM", desc: "Inicio de servicio de monitoreo", modulo: "Core", responsable: "Sis. ADSO", tipo: "info" },
+                { id: 2, hora: "09:45 AM", desc: "Clave de acceso modificada", modulo: "Seguridad", responsable: "J. Estrada", tipo: "warning" },
+                { id: 3, desc: "Envío masivo de reportes completado", hora: "11:15 AM", modulo: "Reportes", responsable: "M. Gómez", tipo: "info" },
+                { id: 4, hora: "02:30 PM", desc: "Intento fallido de acceso externo bloqueado", modulo: "Seguridad", responsable: "Firewall", tipo: "critica" }
+            ];
+
+            // Datos para gráficos de progreso simulados
+            const recursosServidor = [
+                { id: 1, nombre: "Uso de CPU", porcentaje: 64, color: "progress-primary" },
+                { id: 2, nombre: "Memoria RAM", porcentaje: 88, color: "progress-secondary" },
+                { id: 3, nombre: "Almacenamiento SSD", porcentaje: 35, color: "progress-accent" },
+                { id: 4, nombre: "Ancho de Banda Utilizado", porcentaje: 92, color: "progress-error" }
+            ];
+
+            // Eventos personalizados (Alertas al interactuar con elementos)
+            const handleMetricAlert = (metricName, val) => {
+                alert(`📊 Detalle de Métrica:\nCategoría: ${metricName}\nValor actual: ${val}\nEstado: Funcionando correctamente.`);
+            };
+
+            const handleActivityAlert = (act) => {
+                alert(`📌 Registro de Actividad #${act.id}\n🕒 Hora: ${act.hora}\n🔌 Módulo: ${act.modulo}\n👤 Responsable: ${act.responsable}\n📝 Detalle: ${act.desc}`);
+            };
+
+            // Contenido JSX para CustomCard de Recursos (Monitoreo gráfico)
+            const monitorRecursosJSX = (
+                <div className="space-y-4">
+                    {recursosServidor.map(rec => (
+                        <div key={rec.id} className="border-b border-gray-100 pb-2 last:border-0 last:pb-0">
+                            <div className="flex justify-between text-xs font-bold mb-1 text-gray-700">
+                                <span>{rec.nombre}</span>
+                                <span>{rec.porcentaje}%</span>
+                            </div>
+                            <progress 
+                                className={`progress ${rec.color} w-full h-2 shadow-inner`} 
+                                value={rec.porcentaje} 
+                                max="100"
+                            ></progress>
+                        </div>
+                    ))}
+                    <div className="text-center mt-2">
+                        <MyButton 
+                            label="Simular Diagnóstico General" 
+                            onClick={() => alert("Diagnóstico del servidor: Todos los sistemas operativos se encuentran en estado óptimo.")} 
+                            variant="outline" 
+                            className="w-full text-xs font-semibold btn-xs mt-1" 
+                        />
+                    </div>
+                </div>
+            );
+
+            // Contenido JSX para CustomCard de Historial (.map con Fragment)
+            const historialActividadesJSX = (
+                <div className="overflow-x-auto">
+                    <table className="table table-zebra table-xs w-full">
+                        <thead>
+                            <tr className="text-gray-600">
+                                <th>Hora</th>
+                                <th>Módulo</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {actividadesRecientes.map(act => (
+                                <React.Fragment key={act.id}>
+                                    <tr 
+                                        className="hover cursor-pointer transition-colors"
+                                        onClick={() => handleActivityAlert(act)}
+                                    >
+                                        <td className="font-semibold text-primary">{act.hora}</td>
+                                        <td>
+                                            <span className="badge badge-neutral badge-xs font-mono font-medium">
+                                                {act.modulo}
+                                            </span>
+                                        </td>
+                                        <td className="max-w-[180px] truncate text-gray-700">
+                                            {act.tipo === "critica" ? (
+                                                <span className="text-error font-bold">{act.desc}</span>
+                                            ) : act.tipo === "warning" ? (
+                                                <span className="text-warning font-semibold">{act.desc}</span>
+                                            ) : (
+                                                act.desc
+                                            )}
+                                        </td>
+                                        <td>
+                                            <MyButton 
+                                                label="Ver" 
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleActivityAlert(act);
+                                                }}
+                                                variant="ghost"
+                                                className="btn-xs text-primary font-bold hover:bg-primary/10"
+                                            />
+                                        </td>
+                                    </tr>
+                                </React.Fragment>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            );
+
+            // Verificar si algún recurso supera el 90% (ejemplo: Ancho de banda 92%)
+            const recursoCritico = recursosServidor.some(r => r.porcentaje >= 90);
+
+            return (
+                <div className="animate-fadeIn">
+                    {/* Fila del Encabezado */}
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-4 mb-6 gap-4">
+                        <div>
+                            <h2 className="text-3xl font-extrabold text-primary tracking-tight">📊 Dashboard Principal</h2>
+                            <p className="text-sm text-gray-500 font-medium">Panel Operativo del Servidor</p>
+                        </div>
+                        <div className="flex gap-2">
+                            <MyButton 
+                                label="Actualizar Panel" 
+                                onClick={() => alert("Los datos han sido recargados exitosamente.")} 
+                                variant="outline" 
+                            />
+                            <MyButton 
+                                label="Cerrar Sesión" 
+                                onClick={onLogout} 
+                                variant="error" 
+                                className="font-bold text-white shadow-md shadow-error/20" 
+                            />
+                        </div>
+                    </div>
+
+                    {/* WarningMessage Condicional */}
+                    <WarningMessage 
+                        show={recursoCritico} 
+                        message="⚠️ ADVERTENCIA CRÍTICA: Se detectó un uso crítico superior al 90% en 'Ancho de Banda Utilizado'." 
+                    />
+
+                    {/* Fila de Métricas Clave (Estilos Inline) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 my-6">
+                        <MetricCard 
+                            title="Ventas Hoy" 
+                            value="$12,345" 
+                            footer="📈 +12.4% respecto al día anterior" 
+                            statusColor="#10b981" 
+                            onClick={() => handleMetricAlert("Ventas Hoy", "$12,345")}
+                        />
+                        <MetricCard 
+                            title="Usuarios Activos" 
+                            value="245" 
+                            footer="👥 18 nuevos registros este mes" 
+                            statusColor="#3b82f6" 
+                            onClick={() => handleMetricAlert("Usuarios Activos", "245")}
+                        />
+                        <MetricCard 
+                            title="Módulos en Red" 
+                            value="87" 
+                            footer="⚙️ 100% de servicios en línea" 
+                            statusColor="#8b5cf6" 
+                            onClick={() => handleMetricAlert("Módulos en Red", "87")}
+                        />
+                    </div>
+
+                    {/* Grilla de Paneles de Composición */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                        <CustomCard 
+                            title="🖥️ Monitor de Recursos del Servidor" 
+                            content={monitorRecursosJSX} 
+                        />
+                        <CustomCard 
+                            title="📝 Registro de Actividades (Con .map y Fragment)" 
+                            content={historialActividadesJSX} 
+                        />
+                    </div>
+                </div>
+            );
+        }
+
+        // 7. Componente App principal de Integración
+        function App() {
+            const [isLoggedIn, setIsLoggedIn] = React.useState(false);
+
+            return (
+                <div className="w-full animate-fadeIn">
+                    {!isLoggedIn ? (
+                        <LoginScreen onLogin={() => setIsLoggedIn(true)} />
+                    ) : (
+                        <Dashboard onLogout={() => setIsLoggedIn(false)} />
+                    )}
+                </div>
+            );
+        }
+
+        // 8. Renderizado final de React en el contenedor del reto
+        const container = document.getElementById('dashboard-root');
+        if (container) {
+            const root = ReactDOM.createRoot(container);
+            root.render(<App />);
+        }
+    </script>
+</body>
+</html>

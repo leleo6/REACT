@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reutilizacion de componentes: Props</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+    <div id="root"></div>
+    function WarningMessage({ show }) {
+        if(!show){
+            return null;
+        }
+        // Si show es true, renderiza el mensaje
+    return (
+        <p style={ color: 'red', fontWeight: 'bold' }>¡Esto es una advertencia!</p>
+        );
+    }
+
+
+function App() {
+    const isLoggedIn = true; // O false
+
+    return (
+        <div>
+            <h1>Aplicación</h1>
+            {/* Pasamos el booleano como prop */}
+            <WarningMessage show={!isLoggedIn} /> {/* Mostrar advertencia si NO está logueado */}
+            { isLoggedIn && <p>Bienvenido/a!</p> } {/* Renderizado condicional usando && */}
+        </div>
+    );
+}
+
+</body>
+</html>

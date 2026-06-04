@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETO ADSO - Dashboard React | Instructor: José Germán Estrada</title>
+    <!-- DaisyUI + TailwindCSS para estilos gráficos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet" type="text/css" />
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        .reto-card {
+            transition: all 0.2s ease;
+        }
+        .reto-card:hover {
+            transform: translateY(-2px);
+        }
+        .code-hint {
+            background: #1e1e2f;
+            color: #f8f8f2;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            margin: 0.5rem 0;
+            overflow-x: auto;
+        }
+        .requisito-check {
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body class="bg-base-200">
+
+    <div class="container mx-auto px-4 py-6 max-w-7xl">
+        <!-- ENCABEZADO DEL RETO -->
+        <div class="text-center mb-8">
+            <div class="badge badge-warning badge-lg mb-2">🔥 RETO AUTÓNOMO 🔥</div>
+            <h1 class="text-4xl font-bold text-primary">Dashboard Interactivo con React</h1>
+            <p class="text-lg text-gray-600 mt-2">Instructor: <span class="font-semibold">José Germán Estrada</span> | ADSO - Ficha</p>
+            <div class="alert alert-info shadow-lg mt-4 text-left">
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current flex-shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span class="font-bold">🎯 Objetivo del Reto:</span> Construir un Dashboard que muestre información diferente si el usuario está <strong>logueado</strong> o <strong>no logueado</strong>. Debes aplicar TODOS los conceptos vistos: componentes, props, eventos, render condicional (booleanos), fragments, estilos en línea, composición, listas y manejo de estado básico con useState.
+                </div>
+            </div>
+        </div>
+
+        <!-- REQUISITOS OBLIGATORIOS (CHECKLIST PARA EL APRENDIZ) -->
+        <div class="grid md:grid-cols-2 gap-6 mb-10">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-warning">📋 Requisitos Funcionales</h2>
+                    <ul class="space-y-2 mt-2">
+                        <li class="flex items-start gap-2">✅ <strong>Booleano de autenticación:</strong> Una variable <code>isLoggedIn</code> (true/false) que determine qué se muestra.</li>
+                        <li class="flex items-start gap-2">✅ <strong>Componente Login/Logout:</strong> Botón que cambie el estado de <code>isLoggedIn</code> (usando useState).</li>
+                        <li class="flex items-start gap-2">✅ <strong>Renderizado condicional:</strong> Si está logueado: muestra Dashboard con estadísticas, gráficos simulados, lista de datos. Si NO está logueado: muestra formulario de login o mensaje de acceso denegado.</li>
+                        <li class="flex items-start gap-2">✅ <strong>Componente WarningMessage:</strong> (como en ejercicio10) que muestre una advertencia si el intento de login falla.</li>
+                        <li class="flex items-start gap-2">✅ <strong>Componente MyButton:</strong> Botón reutilizable que recibe onClick y label.</li>
+                        <li class="flex items-start gap-2">✅ <strong>Componente CustomCard:</strong> Que reciba title y content (JSX) para reutilizar diseño de tarjetas.</li>
+                        <li class="flex items-start gap-2">✅ <strong>Lista con .map y Fragment:</strong> Mostrar lista de actividades recientes o productos usando map y key.</li>
+                        <li class="flex items-start gap-2">✅ <strong>Estilos en línea (inline styles):</strong> Al menos un componente debe usar objeto style en camelCase.</li>
+                        <li class="flex items-start gap-2">✅ <strong>CSS Clásico / DaisyUI:</strong> Usar clases para diseño general (navbar, grid, cards).</li>
+                        <li class="flex items-start gap-2">✅ <strong>Evento personalizado:</strong> Al hacer clic en algún elemento del dashboard, mostrar alert con información dinámica.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-secondary">🧠 Pistas (sin dar la respuesta)</h2>
+                    <ul class="space-y-2 mt-2">
+                        <li class="flex items-start gap-2">💡 <strong>Estructura sugerida:</strong> Header, DashboardContent (logueado), LoginScreen (no logueado), Footer.</li>
+                        <li class="flex items-start gap-2">💡 <strong>useState:</strong> <code>const [isLoggedIn, setIsLoggedIn] = React.useState(false);</code></li>
+                        <li class="flex items-start gap-2">💡 <strong>Render condicional:</strong> <code>{isLoggedIn ? &lt;Dashboard /&gt; : &lt;Login /&gt;}</code></li>
+                        <li class="flex items-start gap-2">💡 <strong>Gráficos simulados:</strong> Puedes usar divs con porcentajes o íconos (no librerías externas, solo CSS).</li>
+                        <li class="flex items-start gap-2">💡 <strong>MyButton:</strong> Crea un botón genérico que acepte <code>onClick</code> y <code>label</code> y aplique clases de DaisyUI.</li>
+                        <li class="flex items-start gap-2">💡 <strong>WarningMessage:</strong> Recibe prop <code>show</code> (booleano) y mensaje opcional, si show es false retorna null.</li>
+                        <li class="flex items-start gap-2">💡 <strong>Composición:</strong> Crea un componente <code>MetricCard</code> que reciba título, valor y color usando props.</li>
+                    </ul>
+                    <div class="divider"></div>
+                    <div class="alert alert-warning">
+                        <span>⚠️ NO copies soluciones de internet. Usa solo lo aprendido en los ejercicios 1 al 10 y el anexo anterior.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ZONA DE TRABAJO PARA EL APRENDIZ (HTML semántico + React) -->
+        <div class="card bg-base-100 shadow-2xl">
+            <div class="card-header bg-primary text-white p-4 rounded-t-2xl">
+                <h2 class="text-2xl font-bold">🖥️ Tu Dashboard React - Área de Desarrollo</h2>
+                <p class="opacity-90">Completa el código dentro del script type="text/babel" para cumplir todos los requisitos.</p>
+            </div>
+            <div class="card-body p-0">
+                <!-- Aquí el aprendiz debe construir su aplicación -->
+                <div id="dashboard-root" class="p-6 min-h-[500px] bg-base-100"></div>
+            </div>
+            <div class="card-footer bg-base-200 p-4 text-sm font-mono">
+                🔧 <strong>Estructura base:</strong> Ya tienes el div#dashboard-root y los scripts cargados. Escribe tu solución React dentro del &lt;script type="text/babel"&gt; que está al final del body. Recuerda: componentes funcionales, props, eventos, useState and render condicional con isLoggedIn.
+            </div>
+        </div>
+
+        <!-- GUÍA DE EVALUACIÓN / RÚBRICA -->
+        <div class="mt-10 grid md:grid-cols-3 gap-4">
+            <div class="stat bg-base-100 rounded-box requisito-check p-4">
+                <div class="stat-title">🔐 Autenticación booleana</div>
+                <div class="stat-desc">Variable isLoggedIn controla el contenido. Botón alterna estado.</div>
+            </div>
+            <div class="stat bg-base-100 rounded-box requisito-check p-4">
+                <div class="stat-title">🧩 Componentes reutilizables</div>
+                <div class="stat-desc">MyButton, CustomCard, WarningMessage, MetricCard.</div>
+            </div>
+            <div class="stat bg-base-100 rounded-box requisito-check p-4">
+                <div class="stat-title">📊 Dashboard gráfico</div>
+                <div class="stat-desc">Elementos visuales (cards, porcentajes, íconos) simulando datos.</div>
+            </div>
+            <div class="stat bg-base-100 rounded-box requisito-check p-4">
+                <div class="stat-title">🎨 Estilos híbridos</div>
+                <div class="stat-desc">Combinación de inline styles y clases CSS/DaisyUI.</div>
+            </div>
+            <div class="stat bg-base-100 rounded-box requisito-check p-4">
+                <div class="stat-title">📋 Listas y fragments</div>
+                <div class="stat-desc">Uso de .map() con key y fragmento <>...</>.</div>
+            </div>
+            <div class="stat bg-base-100 rounded-box requisito-check p-4">
+                <div class="stat-title">⚡ Eventos interactivos</div>
+                <div class="stat-desc">Alertas o mensajes al hacer clic en elementos del dashboard.</div>
+            </div>
+        </div>
+
+        <!-- CÓDIGO DE AYUDA ESTRUCTURAL (NO ES LA SOLUCIÓN COMPLETA, SÓLO EL ESQUELETO) -->
+        <div class="collapse collapse-arrow bg-base-100 mt-8">
+            <input type="checkbox" /> 
+            <div class="collapse-title text-xl font-medium">
+                📘 Mostrar esqueleto base (no es la respuesta, solo ayuda estructural)
+            </div>
+            <div class="collapse-content"> 
+                <div class="code-hint">
+                    &lt;script type="text/babel"&gt;<br/>
+                    &nbsp;&nbsp;// 1. useState para isLoggedIn<br/>
+                    &nbsp;&nbsp;const [isLoggedIn, setIsLoggedIn] = React.useState(false);<br/>
+                    &nbsp;&nbsp;// 2. Componente MyButton<br/>
+                    &nbsp;&nbsp;function MyButton({ onClick, label, variant }) { ... }<br/>
+                    &nbsp;&nbsp;// 3. Componente WarningMessage<br/>
+                    &nbsp;&nbsp;function WarningMessage({ show, message }) { if (!show) return null; ... }<br/>
+                    &nbsp;&nbsp;// 4. Componente CustomCard<br/>
+                    &nbsp;&nbsp;function CustomCard({ title, content }) { ... }<br/>
+                    &nbsp;&nbsp;// 5. Componente Dashboard (logueado) - debe contener métricas, lista con map, eventos<br/>
+                    &nbsp;&nbsp;function Dashboard() { ... }<br/>
+                    &nbsp;&nbsp;// 6. Componente LoginScreen (no logueado) - formulario simulado o mensaje<br/>
+                    &nbsp;&nbsp;function LoginScreen({ onLogin }) { ... }<br/>
+                    &nbsp;&nbsp;// 7. Componente App que integra todo y maneja el estado booleano<br/>
+                    &nbsp;&nbsp;function App() { ... }<br/>
+                    &nbsp;&nbsp;// Renderizar<br/>
+                    &nbsp;&nbsp;const root = ReactDOM.createRoot(document.getElementById('dashboard-root'));<br/>
+                    &nbsp;&nbsp;root.render(&lt;App /&gt;);<br/>
+                    &lt;/script&gt;
+                </div>
+                <p class="text-xs text-gray-500 mt-2">Este esqueleto no resuelve el reto. El aprendiz debe implementar la lógica, los estilos en línea, los eventos, la composición de componentes y el diseño completo del dashboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AQUÍ COMIENZA EL TRABAJO DEL APRENDIZ: debe escribir su solución React DENTRO del script siguiente -->
+    <!-- 
+        #####################################################################
+        #  IMPORTANTE: El aprendiz debe completar el código de abajo       #
+        #  usando los conocimientos de los ejercicios 1 al 10 y el anexo   #
+        #  anterior. No se debe modificar la estructura HTML superior.     #
+        #####################################################################
+    -->
+    <script type="text/babel">
+        // ============================================================
+        // DESARROLLO DEL RETO POR PARTE DEL APRENDIZ (AUTÓNOMO)
+        // ============================================================
+        // Instrucciones:
+        // 1. Crea el estado isLoggedIn con React.useState (inicial: false)
+        // 2. Implementa MyButton (recibe onClick y label, aplica clases)
+        // 3. Implementa WarningMessage (recibe show y message)
+        // 4. Implementa CustomCard (title y content como JSX)
+        // 5. Implementa Dashboard (estadísticas, lista de actividades, gráficos simulados)
+        // 6. Implementa LoginScreen (con botón para simular login)
+        // 7. Implementa App que condicionalmente renderiza Dashboard o LoginScreen
+        // 8. Aplica estilos en línea en al menos un componente (ej: MetricCard)
+        // 9. Usa .map y Fragment para listar elementos dentro del Dashboard
+        // 10. Agrega un evento que al hacer clic en una tarjeta muestre alert con información
+        // ============================================================
+
+        // ========== ESCRIBE TU CÓDIGO A PARTIR DE AQUÍ ==========
+        
+        // Ejemplo de inicio (el aprendiz debe reemplazar con su solución completa):
+        function App() {
+            // Estado booleano fundamental para el reto
+            const [isLoggedIn, setIsLoggedIn] = React.useState(false);
+            
+            // Funciones para login/logout
+            const handleLogin = () => {
+                setIsLoggedIn(true);
+            };
+            
+            const handleLogout = () => {
+                setIsLoggedIn(false);
+            };
+            
+            // Renderizado condicional principal
+            return (
+                <div className="p-4">
+                    {!isLoggedIn ? (
+                        // Pantalla de login (debe ser un componente aparte)
+                        <div className="hero min-h-[400px] bg-base-200 rounded-box">
+                            <div className="hero-content text-center">
+                                <div>
+                                    <h2 className="text-2xl font-bold">🔒 Acceso Restringido</h2>
+                                    <p className="py-4">Para ver el Dashboard debes iniciar sesión</p>
+                                    <button className="btn btn-primary" onClick={handleLogin}>
+                                        Iniciar Sesión (Simulado)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    ) : (
+                        // Dashboard - el aprendiz debe construir todo el contenido completo
+                        <div>
+                            <div className="flex justify-between items-center mb-4">
+                                <h1 className="text-3xl font-bold">📊 Dashboard ADSO</h1>
+                                <button className="btn btn-outline btn-error" onClick={handleLogout}>
+                                    Cerrar Sesión
+                                </button>
+                            </div>
+                            {/* Aquí el alumno debe agregar: métricas, CustomCards, listas, eventos, WarningMessage condicional, etc */}
+                            <div className="alert alert-info">
+                                <span>✨ Reto: Completa este Dashboard con todos los requisitos. Agrega gráficos simulados (barras de progreso), una lista de actividades recientes usando .map, un componente MyButton que dispare alertas, y un WarningMessage que aparezca si alguna métrica es crítica.</span>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                                <div className="stats shadow">
+                                    <div className="stat">
+                                        <div className="stat-title">Ventas Hoy</div>
+                                        <div className="stat-value">$12,345</div>
+                                    </div>
+                                </div>
+                                <div className="stats shadow">
+                                    <div className="stat">
+                                        <div className="stat-title">Usuarios Activos</div>
+                                        <div className="stat-value">+245</div>
+                                    </div>
+                                </div>
+                                <div className="stats shadow">
+                                    <div className="stat">
+                                        <div className="stat-title">Productos</div>
+                                        <div className="stat-value">87</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="mt-6 p-4 bg-base-200 rounded-box">
+                                <p className="italic text-gray-500">🛠️ Tarea pendiente: Implementar el componente de lista con .map, un CustomCard que reciba JSX, estilos en línea para alguna tarjeta, y el componente WarningMessage que se muestre bajo condiciones específicas (ej: si los usuarios activos son menores a 100).</p>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // Renderizado de la aplicación en el root específico del reto
+        const container = document.getElementById('dashboard-root');
+        if (container) {
+            const root = ReactDOM.createRoot(container);
+            root.render(<App />);
+        }
+        
+        // NOTA: El código actual es una base INCOMPLETA a propósito.
+        // El aprendiz debe:
+        // - Crear componente MyButton y usarlo en lugar de botones normales.
+        // - Crear componente WarningMessage con lógica booleana.
+        // - Crear componente CustomCard que reciba título y contenido.
+        // - Crear lista dinámica con datos simulados usando .map y fragment.
+        // - Agregar estilos en línea (objeto style) a al menos un elemento.
+        // - Agregar eventos onClick que muestren alertas personalizadas.
+        // - Refinar el diseño para que sea un dashboard completo y semántico.
+    </script>
+    <!-- FIN DEL ÁREA DE TRABAJO DEL APRENDIZ -->
+    
+    <div class="text-center text-xs text-gray-400 mt-8 pb-4">
+        <p>📌 Entregable: El estudiante debe generar una página HTML única con este reto resuelto completamente, demostrando el dominio de componentes, props, eventos, estado booleano, render condicional, listas y estilos en React con CDN.</p>
+        <p>© José Germán Estrada - ADSO | Aprendizaje Basado en Retos</p>
+    </div>
+</body>
+</html>

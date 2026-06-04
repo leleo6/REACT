@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto React CDN - ADSO | Instructor: José Germán Estrada</title>
+    <!-- DaisyUI + TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet" type="text/css" />
+    <!-- React y ReactDOM CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel para JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        /* Estilos adicionales para mejorar la presentación */
+        .code-block {
+            background-color: #1e1e2f;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        .step-card {
+            transition: all 0.2s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        hr {
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body class="bg-base-200">
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header con información del instructor y contexto -->
+        <div class="text-center mb-12">
+            <div class="badge badge-primary badge-lg mb-2">ADSO - Ficha</div>
+            <h1 class="text-4xl font-bold text-primary">Proyecto React con CDN</h1>
+            <p class="text-lg text-gray-600 mt-2">Instructor: <span class="font-semibold">José Germán Estrada</span></p>
+            <div class="alert alert-info shadow-lg mt-4">
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current flex-shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span><strong>Contexto:</strong> Este proyecto está diseñado para aplicar los fundamentos de React vistos en clase: componentes funcionales, props, JSX, render condicional, eventos, Fragment, estilos inline, listas, reutilización y composición. <br> Utilizaremos únicamente CDN de React y Babel, sin herramientas de build.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Introducción guiada para los aprendices -->
+        <div class="card bg-base-100 shadow-xl mb-8">
+            <div class="card-body">
+                <h2 class="card-title text-2xl">📘 Antes de empezar: Conceptos clave</h2>
+                <p class="text-gray-700">Vamos a recordar los elementos esenciales que usaremos para desarrollar el proyecto:</p>
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                    <li><strong>Elemento React:</strong> Es un objeto que describe el DOM. Ej: <code>&lt;h1&gt;Hola&lt;/h1&gt;</code></li>
+                    <li><strong>Componente:</strong> Función que devuelve elementos React. Ej: <code>function Saludo() { return &lt;h1&gt;Hola&lt;/h1&gt;; }</code></li>
+                    <li><strong>JSX:</strong> Sintaxis similar a HTML dentro de JavaScript.</li>
+                    <li><strong>Props:</strong> Parámetros que reciben los componentes.</li>
+                    <li><strong>Fragment:</strong> <code>&lt;&gt; ... &lt;/&gt;</code> para agrupar elementos sin un nodo extra.</li>
+                    <li><strong>Render condicional:</strong> Mostrar u ocultar elementos según una condición (booleanos, &&, if).</li>
+                    <li><strong>Eventos:</strong> <code>onClick</code> y paso de funciones como props.</li>
+                    <li><strong>Composición:</strong> Pasar elementos JSX (children o props especiales) para reutilizar layouts.</li>
+                </ul>
+                <div class="divider"></div>
+                <p class="text-sm italic">Basado en los ejercicios del 1 al 10, vamos a construir una <strong>App de Productos Interactiva</strong> que integre todos los conceptos.</p>
+            </div>
+        </div>
+
+        <!-- PASOS DEL PROYECTO -->
+        <div class="grid gap-6 md:grid-cols-2">
+            <!-- Paso 1: Estructura base y componente App -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 1 🧱</h2>
+                    <h3 class="font-bold text-lg">Estructura base y componente App</h3>
+                    <p>Crea el archivo HTML con los scripts de React, ReactDOM, Babel y la estructura semántica. Dentro de <code>&lt;script type="text/babel"&gt;</code> define el componente <code>App</code> que retorne un <code>&lt;div&gt;</code> con un título.</p>
+                    <div class="code-block text-xs">
+                        &lt;div id="root"&gt;&lt;/div&gt;<br/>
+                        &lt;script type="text/babel"&gt;<br/>
+                        &nbsp;&nbsp;function App() { <br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;return &lt;h1 className="text-3xl"&gt;Mi Proyecto React&lt;/h1&gt;; <br/>
+                        &nbsp;&nbsp;}<br/>
+                        &nbsp;&nbsp;const root = ReactDOM.createRoot(document.getElementById('root'));<br/>
+                        &nbsp;&nbsp;root.render(&lt;App /&gt;);<br/>
+                        &lt;/script&gt;
+                    </div>
+                    <div class="badge badge-outline">Objetivo: Renderizar primer componente</div>
+                </div>
+            </div>
+            
+            <!-- Paso 2: Header y Footer con CSS Clásico / DaisyUI -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 2 🧩</h2>
+                    <h3 class="font-bold text-lg">Componentes Header y Footer</h3>
+                    <p>Crea dos componentes funcionales: <code>Header</code> y <code>Footer</code>. Usa clases de DaisyUI para los estilos. Header mostrará título y una breve descripción. Footer mostrará el año y derechos reservados.</p>
+                    <div class="code-block text-xs">
+                        function Header() {<br/>
+                        &nbsp;&nbsp;return &lt;header className="navbar bg-primary text-white p-4 rounded-box"&gt; ... &lt;/header&gt;;<br/>
+                        }<br/>
+                        function Footer() {<br/>
+                        &nbsp;&nbsp;const year = new Date().getFullYear();<br/>
+                        &nbsp;&nbsp;return &lt;footer className="footer footer-center p-4 bg-base-300"&gt;&lt;p&gt;© {year} ADSO React&lt;/p&gt;&lt;/footer&gt;;<br/>
+                        }
+                    </div>
+                    <div class="badge badge-outline">Aplica CSS Clásico mediante className</div>
+                </div>
+            </div>
+
+            <!-- Paso 3: ProductCard con estilos inline y props -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 3 🃏</h2>
+                    <h3 class="font-bold text-lg">ProductCard (Inline Styles)</h3>
+                    <p>Crea <code>ProductCard</code> que recibe props: <code>nombre, precio, disponible</code>. Aplica estilos en línea (camelCase). Usa render condicional para mostrar "Agotado" si <code>disponible</code> es false.</p>
+                    <div class="code-block text-xs">
+                        const cardStyle = { border: '1px solid #ddd', borderRadius: '12px', padding: '1rem', margin: '0.5rem' };<br/>
+                        function ProductCard({ nombre, precio, disponible }) {<br/>
+                        &nbsp;&nbsp;return (<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div style={cardStyle}&gt;<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h3&gt;{nombre}&lt;/h3&gt;<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;${precio}&lt;/p&gt;<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{!disponible && &lt;span className="badge badge-error"&gt;Agotado&lt;/span&gt;}<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;);<br/>
+                        }
+                    </div>
+                    <div class="badge badge-outline">Estilos en Línea + Condicionales</div>
+                </div>
+            </div>
+
+            <!-- Paso 4: ProductList con Array.map y fragments -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 4 📋</h2>
+                    <h3 class="font-bold text-lg">ProductList (map + Fragment)</h3>
+                    <p>Define un array de productos en el componente <code>ProductList</code>. Usa <code>.map()</code> para renderizar múltiples <code>ProductCard</code>. Agrupa con <code>&lt;&gt; &lt;/&gt;</code> (Fragment).</p>
+                    <div class="code-block text-xs">
+                        const productos = [<br/>
+                        &nbsp;&nbsp;{ id:1, nombre:"Laptop", precio:1200, disponible:true },<br/>
+                        &nbsp;&nbsp;{ id:2, nombre:"Mouse", precio:25, disponible:false } ];<br/>
+                        &lt;&gt; {productos.map(prod =&gt; &lt;ProductCard key={prod.id} ... /&gt;)} &lt;/&gt;
+                    </div>
+                    <div class="badge badge-outline">Reutilización y listas</div>
+                </div>
+            </div>
+
+            <!-- Paso 5: Eventos + Comunicación entre componentes (MyButton y onClick) -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 5 🖱️</h2>
+                    <h3 class="font-bold text-lg">Eventos y props funciones</h3>
+                    <p>Crea el componente <code>MyButton</code> que recibe <code>onClick</code> y <code>label</code>. Desde <code>ProductList</code> o <code>App</code> implementa un manejador que muestre un alert con el nombre del producto al hacer clic en un botón "Mostrar mensaje".</p>
+                    <div class="code-block text-xs">
+                        function MyButton({ onClick, label }) {<br/>
+                        &nbsp;&nbsp;return &lt;button className="btn btn-sm" onClick={onClick}&gt;{label}&lt;/button&gt;;<br/>
+                        }<br/>
+                        // Dentro de ProductCard: <br/>
+                        const handleClick = () =&gt; alert(`Agregaste ${nombre}`);<br/>
+                        &lt;MyButton onClick={handleClick} label="➕ Agregar" /&gt;
+                    </div>
+                    <div class="badge badge-outline">Manejo de eventos</div>
+                </div>
+            </div>
+
+            <!-- Paso 6: Composición de componentes (Layout tipo Card con content prop) -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 6 🎴</h2>
+                    <h3 class="font-bold text-lg">Composición: Layout Card</h3>
+                    <p>Crea un componente <code>CustomCard</code> que reciba <code>title</code> y <code>content</code> (un elemento JSX). Esto te permitirá reutilizar una misma tarjeta para diferentes secciones: listado de productos, reseñas, etc.</p>
+                    <div class="code-block text-xs">
+                        function CustomCard({ title, content }) {<br/>
+                        &nbsp;&nbsp;return (&lt;div className="card bg-base-100 shadow-md"&gt;<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div className="card-body"&gt;&lt;h2&gt;{title}&lt;/h2&gt;{content}&lt;/div&gt;&lt;/div&gt;);<br/>
+                        }<br/>
+                        // Uso: &lt;CustomCard title="Lista" content={&lt;ProductList /&gt;} /&gt;
+                    </div>
+                    <div class="badge badge-outline">Pasar JSX como prop</div>
+                </div>
+            </div>
+
+            <!-- Paso 7: Booleanos y Renderizado condicional con WarningMessage -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 7 ⚠️</h2>
+                    <h3 class="font-bold text-lg">Mensajes condicionales (booleano)</h3>
+                    <p>Crea <code>WarningMessage</code> que recibe <code>show</code> (booleano). Si <code>show</code> es true, muestra una alerta estilizada; si no, retorna <code>null</code>. Úsalo en App para mostrar un mensaje cuando no haya productos o cuando el usuario no esté autenticado simulado.</p>
+                    <div class="code-block text-xs">
+                        function WarningMessage({ show }) {<br/>
+                        &nbsp;&nbsp;if (!show) return null;<br/>
+                        &nbsp;&nbsp;return &lt;div role="alert" className="alert alert-warning"&gt;...&lt;/div&gt;;<br/>
+                        }<br/>
+                        // En App: &lt;WarningMessage show={productos.length === 0} /&gt;
+                    </div>
+                    <div class="badge badge-outline">Ejercicio 10 adaptado</div>
+                </div>
+            </div>
+
+            <!-- Paso 8: Integración final App completa + contador de clics (ejercicio1 y evento) -->
+            <div class="step-card card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">Paso 8 🧩🧪</h2>
+                    <h3 class="font-bold text-lg">Ensamblaje en App e Interactividad total</h3>
+                    <p>Agrupa todos los componentes dentro de <code>App</code>. Incluye Header, ProductList (con sus botones), CustomCard con diferentes contenidos, Footer y un pequeño contador de clics global usando el estado (useState) para demostrar eventos entre componentes.</p>
+                    <div class="code-block text-xs">
+                        const [count, setCount] = React.useState(0);<br/>
+                        &lt;button onClick={() =&gt; setCount(count+1)}&gt;Clickeado {count} veces&lt;/button&gt;
+                    </div>
+                    <div class="badge badge-outline">Proyecto completo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA PREVIA DEL PROYECTO EN VIVO (React Funcionando) -->
+        <div class="card bg-base-100 shadow-2xl mt-12">
+            <div class="card-header bg-primary text-white p-4 rounded-t-2xl">
+                <h2 class="text-2xl font-bold">✅ Proyecto Final: Tienda React Interactiva</h2>
+                <p>Aplicación que integra TODOS los conceptos: componentes, props, eventos, estilos inline/clásico, composición, render condicional y Fragmentos.</p>
+            </div>
+            <div class="card-body">
+                <!-- Aquí se renderizará la App en vivo con React -->
+                <div id="react-live-project"></div>
+            </div>
+            <div class="card-footer bg-base-200 p-4 text-sm">
+                <p class="font-mono">🔧 Cada componente está construido respetando los ejercicios previos: creación de elementos, JSX, fragments, booleanos, botones con eventos y paso de funciones.</p>
+            </div>
+        </div>
+
+        <!-- Explicación final y guía de evaluación -->
+        <div class="mt-12 bg-primary/10 p-6 rounded-xl">
+            <h3 class="text-xl font-bold flex items-center gap-2">🎯 Rúbrica para aprendices ADSO</h3>
+            <ul class="mt-2 space-y-2">
+                <li>✅ <strong>HTML semántico</strong> y uso correcto de CDN de React + Babel.</li>
+                <li>✅ <strong>Componentes funcionales</strong> (Header, Footer, ProductCard, ProductList, MyButton, CustomCard, WarningMessage, App).</li>
+                <li>✅ <strong>Paso de props</strong> y uso de <code>key</code> en listas.</li>
+                <li>✅ <strong>Estilos en línea</strong> (objeto style camelCase) y <strong>CSS Clásico/ DaisyUI</strong> mediante className.</li>
+                <li>✅ <strong>Render condicional</strong> con operador && y ternario (WarningMessage, disponible).</li>
+                <li>✅ <strong>Eventos</strong> y comunicación padre-hijo (MyButton con onClick custom).</li>
+                <li>✅ <strong>Composición</strong> mediante props que reciben JSX (CustomCard).</li>
+                <li>✅ <strong>Fragment</strong> en ProductList para envolver elementos sin div extra.</li>
+                <li>✅ <strong>Estado básico</strong> (useState) para manejar contador de interacciones.</li>
+            </ul>
+            <div class="divider"></div>
+            <p class="italic">📌 Instrucción final: Cada estudiante debe construir este proyecto desde cero, combinando los ejercicios 1 al 10, demostrando el manejo de eventos y composición de componentes. Usar únicamente CDN, sin herramientas de compilación externas.</p>
+        </div>
+    </div>
+
+    <!-- PROYECTO REACT EN VIVO (Totalmente funcional basado en los pasos) -->
+    <script type="text/babel">
+        // ------------------------------
+        // COMPONENTES REACT PARA EL PROYECTO DEMO
+        // Basados en los ejercicios anteriores (estilos inline, eventos, props, booleanos)
+        // ------------------------------
+
+        // Estilos en línea para ProductCard (ejercicio 7 y 8)
+        const productCardStyleInline = {
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '1rem',
+            padding: '1rem',
+            margin: '0.5rem',
+            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+            transition: '0.2s'
+        };
+        const priceStyle = { color: '#2c7a4d', fontSize: '1.25rem', fontWeight: 'bold' };
+
+        // 1. MyButton: recibe onClick y label (ejercicio de eventos)
+        function MyButton({ onClick, label, variant = "primary" }) {
+            let btnClass = "btn btn-sm ";
+            if (variant === "primary") btnClass += "btn-primary";
+            else btnClass += "btn-outline";
+            return (
+                <button className={btnClass} onClick={onClick}>
+                    {label}
+                </button>
+            );
+        }
+
+        // 2. ProductCard con props nombre, precio, disponible, y evento personalizado al botón
+        function ProductCard({ nombre, precio, disponible, onAgregar }) {
+            // Estilos en línea combinados con clases DaisyUI
+            const handleAdd = () => {
+                if (onAgregar) onAgregar(nombre);
+                else alert(`Agregaste ${nombre} al carrito (simulado)`);
+            };
+
+            return (
+                <div style={productCardStyleInline} className="hover:shadow-lg">
+                    <h3 className="text-xl font-semibold">{nombre}</h3>
+                    <p style={priceStyle}>${precio.toFixed(2)}</p>
+                    {!disponible && <span className="badge badge-error mt-1">Agotado</span>}
+                    <div className="mt-3">
+                        <MyButton onClick={handleAdd} label={disponible ? "Agregar 🛒" : "No disponible"} variant={disponible ? "primary" : ""} disabled={!disponible} />
+                    </div>
+                </div>
+            );
+        }
+
+        // 3. WarningMessage: booleano show (ejercicio10)
+        function WarningMessage({ show, message = "⚠️ Atención: Producto sin stock!" }) {
+            if (!show) return null;
+            return (
+                <div className="alert alert-warning shadow-lg my-3">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                        <span>{message}</span>
+                    </div>
+                </div>
+            );
+        }
+
+        // 4. CustomCard: composición con props content (ejercicio de composición)
+        function CustomCard({ title, content }) {
+            return (
+                <div className="card bg-base-100 shadow-md border border-gray-200 my-4">
+                    <div className="card-body">
+                        <h2 className="card-title text-secondary">{title}</h2>
+                        <div>{content}</div>
+                    </div>
+                </div>
+            );
+        }
+
+        // 5. ProductList: map, fragment, uso de producto, pasar funciones
+        function ProductList({ onProductAction }) {
+            const productos = [
+                { id: 1, nombre: "💻 Laptop Gamer", precio: 1250.99, disponible: true },
+                { id: 2, nombre: "🖱️ Mouse Ergonómico", precio: 45.50, disponible: true },
+                { id: 3, nombre: "🎧 Audífonos Bluetooth", precio: 89.99, disponible: false },
+                { id: 4, nombre: "⌨️ Teclado Mecánico", precio: 120.00, disponible: true },
+            ];
+
+            const handleAgregarProducto = (nombreProducto) => {
+                alert(`✅ Agregaste: ${nombreProducto}`);
+                if (onProductAction) onProductAction(nombreProducto);
+            };
+
+            return (
+                <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {productos.map(prod => (
+                            <ProductCard 
+                                key={prod.id}
+                                nombre={prod.nombre}
+                                precio={prod.precio}
+                                disponible={prod.disponible}
+                                onAgregar={handleAgregarProducto}
+                            />
+                        ))}
+                    </div>
+                    <WarningMessage show={productos.some(p => !p.disponible)} message="Algunos productos están agotados, revisa más tarde." />
+                </>
+            );
+        }
+
+        // Header y Footer estilo clase (ejercicios anteriores)
+        function Header() {
+            return (
+                <div className="hero bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-box p-6 mb-6">
+                    <div className="hero-content text-center">
+                        <div>
+                            <h1 className="text-4xl font-bold">🛍️ Tienda React CDN</h1>
+                            <p className="py-2">Aplicación completa: props, eventos, composición, estilos inline, fragments y más.</p>
+                            <div className="badge badge-secondary">Proyecto Final ADSO</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Footer() {
+            const year = new Date().getFullYear();
+            return (
+                <footer className="footer footer-center p-4 bg-neutral text-neutral-content rounded-box mt-8">
+                    <div>
+                        <p>© {year} José Germán Estrada - ADSO React | Todos los derechos integrados</p>
+                        <p>Componentes reutilizables • Eventos • Condicionales • Composición</p>
+                    </div>
+                </footer>
+            );
+        }
+
+        // Componente extra: Counter con useState para mostrar evento integrado
+        function GlobalCounter() {
+            const [clicks, setClicks] = React.useState(0);
+            return (
+                <div className="stats shadow my-4 w-full">
+                    <div className="stat">
+                        <div className="stat-title">Interacciones Totales</div>
+                        <div className="stat-value">{clicks}</div>
+                        <div className="stat-actions">
+                            <button className="btn btn-sm btn-primary" onClick={() => setClicks(clicks + 1)}>
+                                Click +1
+                            </button>
+                            <button className="btn btn-sm btn-ghost ml-2" onClick={() => setClicks(0)}>Resetear</button>
+                        </div>
+                        <p className="text-xs mt-2">(Demostración de useState y eventos)</p>
+                    </div>
+                </div>
+            );
+        }
+
+        // APP PRINCIPAL: ensambla todo (Header, ProductList, CustomCard con otro contenido, Footer, contador)
+        function App() {
+            const [mensajeGlobal, setMensajeGlobal] = React.useState("");
+
+            const manejarAccionProducto = (nombre) => {
+                setMensajeGlobal(`Última acción: ${nombre} agregado al carrito.`);
+            };
+
+            // contenido para CustomCard (ejemplo composición)
+            const contenidoExtra = (
+                <div>
+                    <p className="mb-2">✨ Puedes pasar cualquier JSX como prop. Esta tarjeta reutiliza el diseño de CustomCard.</p>
+                    <MyButton onClick={() => alert('¡Gracias por aprender React con CDN!')} label="Saber más" variant="primary" />
+                </div>
+            );
+
+            return (
+                <div className="p-2">
+                    <Header />
+                    <GlobalCounter />
+                    {mensajeGlobal && (
+                        <div className="alert alert-success shadow-lg my-2">
+                            <span>{mensajeGlobal}</span>
+                        </div>
+                    )}
+                    <CustomCard title="📦 Nuestros Productos (con map, Fragment, estilos inline)" content={<ProductList onProductAction={manejarAccionProducto} />} />
+                    <CustomCard title="🧩 Composición Avanzada" content={contenidoExtra} />
+                    <Footer />
+                </div>
+            );
+        }
+
+        // Renderizado en el div 'react-live-project'
+        const liveContainer = document.getElementById('react-live-project');
+        if (liveContainer) {
+            const reactRoot = ReactDOM.createRoot(liveContainer);
+            reactRoot.render(<App />);
+        }
+    </script>
+</body>
+</html>
