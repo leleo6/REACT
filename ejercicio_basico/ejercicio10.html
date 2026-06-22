@@ -11,29 +11,34 @@
 </head>
 <body>
     <div id="root"></div>
-    function WarningMessage({ show }) {
-        if(!show){
-            return null;
+    <script type="text/babel">
+        function WarningMessage({ show }) {
+            if(!show){
+                return null;
+            }
+            // Si show es true, renderiza el mensaje
+            return (
+                <p style={{ color: 'red', fontWeight: 'bold' }}>¡Esto es una advertencia!</p>
+            );
         }
-        // Si show es true, renderiza el mensaje
-    return (
-        <p style={ color: 'red', fontWeight: 'bold' }>¡Esto es una advertencia!</p>
-        );
-    }
 
+        function App() {
+            const isLoggedIn = true; // O false
 
-function App() {
-    const isLoggedIn = true; // O false
+            return (
+                <div>
+                    <h1>Aplicación</h1>
+                    {/* Pasamos el booleano como prop */}
+                    <WarningMessage show={!isLoggedIn} /> {/* Mostrar advertencia si NO está logueado */}
+                    { isLoggedIn && <p>Bienvenido/a!</p> } {/* Renderizado condicional usando && */}
+                </div>
+            );
+        }
 
-    return (
-        <div>
-            <h1>Aplicación</h1>
-            {/* Pasamos el booleano como prop */}
-            <WarningMessage show={!isLoggedIn} /> {/* Mostrar advertencia si NO está logueado */}
-            { isLoggedIn && <p>Bienvenido/a!</p> } {/* Renderizado condicional usando && */}
-        </div>
-    );
-}
-
+        // Renderizar la aplicación
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
 </body>
 </html>

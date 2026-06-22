@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Guía de Aprendizaje - Creación de Componentes Front-End | GFPI-F-135</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e6e9;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.45;
+            padding: 40px 20px;
+            color: #1e2a3a;
+        }
+
+        .guia-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+
+        .sena-header {
+            border-bottom: 3px solid #2c6e2f;
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .sena-header h3 {
+            color: #2c6e2f;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .sena-header p {
+            font-size: 0.85rem;
+            color: #2c3e50;
+        }
+        .titulo-formato {
+            background: #f0f4f8;
+            padding: 0.6rem 1rem;
+            border-left: 6px solid #2c6e2f;
+            margin: 1rem 0 1.5rem 0;
+        }
+        .titulo-formato h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f3b2c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+        }
+        th, td {
+            border: 1px solid #bdc4cc;
+            padding: 10px 12px;
+            vertical-align: top;
+            background-color: #fff;
+        }
+        th {
+            background-color: #eef2f7;
+            font-weight: 600;
+            color: #1e4663;
+        }
+
+        .seccion {
+            margin: 2rem 0 1.5rem 0;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 0.5rem;
+        }
+        .seccion h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1f4f2d;
+            display: inline-block;
+            background: #eef3e6;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+        .subseccion {
+            margin: 1.5rem 0 1rem 0;
+            padding-left: 0.5rem;
+            border-left: 4px solid #7f8c8d;
+        }
+        .subseccion h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        .card-actividad {
+            background: #fafcfd;
+            border: 1px solid #dce3ec;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .card-actividad p {
+            margin: 0.5rem 0;
+        }
+        .badge {
+            background-color: #2c6e2f;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .badge-ejercicio {
+            background-color: #1e4663;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            margin-right: 8px;
+        }
+        .importante {
+            background: #fff8e7;
+            border-left: 6px solid #e6a017;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            border-radius: 12px;
+        }
+        .importante strong {
+            color: #c45c00;
+        }
+        .grid-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .info-item {
+            flex: 1 1 220px;
+            background: #f8fafc;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2edf2;
+        }
+        .info-item strong {
+            display: block;
+            color: #1e4663;
+        }
+        footer {
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #5a6874;
+            border-top: 1px solid #dfe6ed;
+            padding-top: 1.5rem;
+        }
+        .glosario {
+            background: #f9f9fc;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+        .lista-ejercicios {
+            background: #eef2fa;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+        }
+        .ejercicio-item {
+            margin-bottom: 1.2rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid #2c6e2f;
+        }
+        .codigo-ejemplo {
+            background: #1e2a3a;
+            color: #e2e6e9;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            margin: 0.8rem 0;
+            overflow-x: auto;
+        }
+        @media (max-width: 700px) {
+            .guia-container {
+                padding: 1.2rem;
+            }
+            th, td {
+                padding: 6px 8px;
+                font-size: 0.8rem;
+            }
+            .seccion h2 {
+                font-size: 1.3rem;
+            }
+        }
+        .firma-instructor {
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: #2c6e2f;
+        }
+        .duracion-total {
+            background: #e8f5e9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .tecnologia-badge {
+            background: #ff9800;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="guia-container">
+    <div class="sena-header">
+        <div>
+            <h3>PROCESO DE GESTIÓN DE FORMACIÓN PROFESIONAL INTEGRAL</h3>
+            <p>FORMATO GUÍA DE APRENDIZAJE - GFPI-F-135 Versión 4</p>
+        </div>
+        <div>
+            <p>Código: GFPI-F-135</p>
+        </div>
+    </div>
+    
+    <!-- 1. IDENTIFICACIÓN DE LA GUIA DE APRENDIZAJE -->
+    <div class="titulo-formato">
+        <h1>1. IDENTIFICACIÓN DE LA GUIA DE APRENDIZAJE</h1>
+    </div>
+    <div class="grid-info">
+        <div class="info-item"><strong>Denominación del Programa:</strong> Análisis y Desarrollo de Software</div>
+        <div class="info-item"><strong>Código del Programa:</strong> 228118</div>
+        <div class="info-item"><strong>Nombre del Proyecto:</strong> DESARROLLO DE UN SOFTWARE INTEGRADOR DE TECNOLOGÍAS QUE CUMPLA CON LOS REQUERIMIENTOS DEL CLIENTE EN PROCESOS QUE SE LLEVEN A CABO EN EL SECTOR PRODUCTIVO DE LA REGIÓN</div>
+        <div class="info-item"><strong>Fase del Proyecto:</strong> Ejecución / Construcción</div>
+        <div class="info-item"><strong>Actividad de Proyecto:</strong> Codificar los módulos del software / Crear componentes Front-End</div>
+        <div class="info-item"><strong>Competencia:</strong> 220501096 - DESARROLLAR LA SOLUCIÓN DE SOFTWARE DE ACUERDO CON EL DISEÑO Y METODOLOGÍAS DE DESARROLLO</div>
+        <div class="info-item"><strong>Resultados de Aprendizaje Alcanzar:</strong> 03. CREAR COMPONENTES FRONT-END DEL SOFTWARE DE ACUERDO CON EL DISEÑO</div>
+        <div class="info-item"><strong>Duración de la Guía:</strong> <span class="duracion-total">96 horas</span></div>
+    </div>
+
+    <!-- 2. PRESENTACIÓN -->
+    <div class="seccion">
+        <h2>2. PRESENTACIÓN</h2>
+    </div>
+    <p>¡Bienvenido, desarrollador front-end! Esta guía de aprendizaje está diseñada para que adquieras las competencias necesarias para <strong>crear componentes front-end de software de alta calidad</strong>, transformando diseños y wireframes en interfaces de usuario funcionales, atractivas, responsivas y accesibles. Durante <strong>96 horas</strong> de formación intensiva, aprenderás las tecnologías fundamentales (HTML5, CSS3, JavaScript, frameworks modernos) y las buenas prácticas de la industria para construir experiencias de usuario excepcionales.</p>
+    <p>El front-end es la cara visible del software: es lo que el usuario ve, toca y con lo que interactúa. Un front-end bien construido puede ser la diferencia entre un producto exitoso y uno que los usuarios abandonan. A través de múltiples ejercicios prácticos, proyectos guiados y un proyecto integrador final, desarrollarás habilidades para crear interfaces responsivas, dinámicas y optimizadas, alineadas con el proyecto formativo del SENA y las necesidades del sector productivo de la región.</p>
+    <p><strong>Propósito:</strong> Desarrollar la capacidad de construir componentes front-end profesionales, aplicando estándares web, principios de usabilidad, accesibilidad y metodologías de desarrollo, para entregar soluciones de software que superen las expectativas de los usuarios y clientes.</p>
+
+    <!-- 3. FORMULACIÓN DE LAS ACTIVIDADES DE APRENDIZAJE -->
+    <div class="seccion">
+        <h2>3. FORMULACIÓN DE LAS ACTIVIDADES DE APRENDIZAJE</h2>
+    </div>
+    
+    <!-- 3.1 Actividades de reflexión inicial (8 horas) -->
+    <div class="subseccion">
+        <h3>3.1 Actividades de reflexión inicial (8 horas)</h3>
+        <div class="card-actividad">
+            <span class="badge">Situación problémica</span>
+            <p><strong>Descripción general:</strong> La empresa "Alimentos del Campo S.A.S." ha definido el diseño de su nuevo sistema de gestión de pedidos e inventarios. Sin embargo, el equipo de desarrollo ha identificado que la interfaz de usuario propuesta en los wireframes no considera aspectos de usabilidad, accesibilidad ni responsividad. Los usuarios potenciales incluyen personas con diferentes niveles de alfabetización digital, algunos con discapacidades visuales, y accederán desde dispositivos móviles, tablets y computadores de escritorio. Como desarrollador front-end, tu misión es construir componentes que no solo luzcan bien, sino que sean funcionales, inclusivos y adaptables.</p>
+            
+            <div class="lista-ejercicios">
+                <p><strong>📌 Ejercicios de reflexión (8 horas):</strong></p>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 1 (2h)</span> <strong>Análisis de interfaces:</strong> Investigue 5 aplicaciones web o móviles exitosas (ej. MercadoLibre, Rappi, Netflix, Gmail, Airbnb). Identifique qué hace que su interfaz sea efectiva, intuitiva y atractiva. Elabore un informe con capturas de pantalla y análisis de buenas prácticas.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 2 (2h)</span> <strong>Problemas de usabilidad:</strong> Identifique 3 sitios web con mala experiencia de usuario. Describa los problemas específicos (carga lenta, navegación confusa, botones poco visibles, falta de feedback). Proponga soluciones de mejora.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 3 (2h)</span> <strong>Accesibilidad web:</strong> ¿Qué significa que un sitio web sea accesible? Investigue las Pautas de Accesibilidad al Contenido Web (WCAG). ¿Por qué es importante diseñar para personas con discapacidades? ¿Qué tecnologías asistivas existen?</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 4 (2h)</span> <strong>Reflexión técnica:</strong> ¿Qué tecnologías conoce para desarrollar front-end? ¿Qué frameworks o librerías ha escuchado? ¿Cuál es la diferencia entre HTML, CSS y JavaScript? ¿Qué entiende por "diseño responsivo"? Responda de manera argumentada.</div>
+            </div>
+            <p><strong>Ambiente requerido:</strong> Aula convencional / plataforma Teams / navegador web.</p>
+            <p><strong>Estrategias didácticas activas:</strong> Aprendizaje basado en problemas, estudio de casos, análisis crítico.</p>
+            <p><strong>Materiales de formación:</strong> Guía impresa, presentación interactiva, sitios web de referencia.</p>
+            <div class="importante"><strong>¡Importante!</strong> En este momento NO se propone recolección de evidencias de evaluación (solo reflexión y análisis inicial).</div>
+        </div>
+    </div>
+    
+    <!-- 3.2 Actividades de contextualización e identificación de conocimientos (10 horas) -->
+    <div class="subseccion">
+        <h3>3.2 Actividades de contextualización e identificación de conocimientos necesarios (10 horas)</h3>
+        <div class="card-actividad">
+            <div class="lista-ejercicios">
+                <p><strong>📌 Ejercicios de contextualización (10 horas):</strong></p>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 1 (2h)</span> <strong>Autodiagnóstico de habilidades:</strong> Complete un cuestionario de autoevaluación sobre conocimientos previos en: HTML (etiquetas semánticas, formularios, tablas), CSS (selectores, modelo de caja, flexbox, grid), JavaScript (variables, funciones, eventos, DOM).</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 2 (2h)</span> <strong>Línea de tiempo del desarrollo front-end:</strong> Investigue y construya una línea de tiempo con la evolución del desarrollo front-end: HTML (1993), CSS (1996), JavaScript (1995), jQuery (2006), AngularJS (2010), React (2013), Vue (2014), Svelte (2016). Incluya características clave de cada tecnología.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 3 (2h)</span> <strong>Vocabulario técnico:</strong> Defina 25 términos clave del desarrollo front-end: DOM, responsive design, mobile-first, progressive enhancement, CSS preprocessor (Sass, Less), bundler (Webpack), transpiler (Babel), API REST, AJAX, fetch, async/await, componentes, props, estado, hooks, etc.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 4 (2h)</span> <strong>Herramientas del desarrollador:</strong> Explore las DevTools de Chrome o Firefox. Identifique las pestañas principales (Elements, Console, Network, Performance, Application). Realice ejercicios de inspección de elementos, modificación de CSS en vivo y depuración básica.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 5 (2h)</span> <strong>Foro de discusión:</strong> Participe en un foro virtual respondiendo: "¿Qué habilidades blandas son más importantes para un desarrollador front-end? ¿Cómo se relacionan con el trabajo en equipo y la comunicación con diseñadores y back-end?"</div>
+            </div>
+            <p><strong>Ambiente requerido:</strong> Laboratorio de informática / entorno virtual (LMS), navegador web.</p>
+            <p><strong>Estrategias o técnicas didácticas activas:</strong> Aprendizaje colaborativo, gamificación, foros de discusión.</p>
+            <p><strong>Materiales de formación:</strong> Guía de trabajo, cuestionario diagnóstico, recursos multimedia.</p>
+            <div class="importante"><strong>¡Importante!</strong> No se recolectan evidencias formales para juicio evaluativo en esta etapa (solo diagnóstico).</div>
+        </div>
+    </div>
+    
+    <!-- 3.3 Actividades de apropiación (58 horas) - Contenido principal -->
+    <div class="subseccion">
+        <h3>3.3 Actividades de apropiación - Saber, saber hacer, ser (58 horas)</h3>
+        <div class="card-actividad">
+            <p><strong>Descripción general:</strong> El aprendiz interioriza los conocimientos y habilidades para crear componentes front-end de software. Resultado de aprendizaje: <strong>"03. CREAR COMPONENTES FRONT-END DEL SOFTWARE DE ACUERDO CON EL DISEÑO"</strong>. A continuación se presentan <strong>16 ejercicios prácticos</strong> organizados por módulos temáticos.</p>
+            
+            <h4 style="margin: 1rem 0 0.5rem 0; color: #1e4663;">📘 MÓDULO 1: HTML5 Semántico y Estructura (8 horas)</h4>
+            <div class="lista-ejercicios">
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 1 (2h)</span> <strong>Estructura base HTML5:</strong> Cree una página web completa utilizando etiquetas semánticas: <code>&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;</code>. Incluya un menú de navegación con enlaces internos.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 2 (2h)</span> <strong>Formularios avanzados:</strong> Diseñe un formulario de registro de usuarios con validación HTML5 (campos requeridos, tipos email/tel, patrones regex). Incluya diferentes tipos de input: text, email, tel, date, select, radio, checkbox, range, color.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 3 (2h)</span> <strong>Multimedia y APIs HTML5:</strong> Incorpore elementos <code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code> y <code>&lt;canvas&gt;</code>. Cree un reproductor de video personalizado con controles HTML+CSS+JS. Dibuje una figura geométrica animada en canvas.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 4 (2h)</span> <strong>Tablas y listas complejas:</strong> Construya una tabla de datos de inventario con cabeceras, fusión de celdas (colspan/rowspan), y estilos condicionales (alternancia de colores). Cree listas anidadas (menú de categorías).</div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem 0; color: #1e4663;">🎨 MÓDULO 2: CSS3 Avanzado y Diseño Responsivo (12 horas)</h4>
+            <div class="lista-ejercicios">
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 5 (3h)</span> <strong>Flexbox y CSS Grid:</strong> Construya un layout de dashboard administrativo utilizando CSS Grid para la estructura principal y Flexbox para componentes internos (tarjetas, listas, barras laterales). El layout debe ser completamente responsivo.</div>
+                <div class="codigo-ejemplo">
+                    /* Ejemplo de estructura Grid + Flexbox */
+                    .dashboard { display: grid; grid-template-columns: 250px 1fr; gap: 1rem; }
+                    .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+                    .card { display: flex; justify-content: space-between; align-items: center; }
+                </div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 6 (3h)</span> <strong>Diseño responsivo (Mobile-First):</strong> Implemente una landing page para "Alimentos del Campo S.A.S." usando enfoque mobile-first. Utilice media queries para breakpoints: móvil (320px-768px), tablet (769px-1024px), desktop (>1024px). Incluya menú hamburguesa con CSS/JS.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 7 (3h)</span> <strong>Animaciones y transiciones CSS:</strong> Cree componentes con efectos visuales: botones con hover effects, tarjetas con transiciones suaves, menús desplegables animados, modales con fade-in/out. Utilice <code>@keyframes</code> para animaciones más complejas.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 8 (3h)</span> <strong>Preprocesadores CSS (Sass):</strong> Refactorice una hoja de estilos existente utilizando Sass (variables, nesting, mixins, partials). Genere el CSS compilado y documente la estructura.</div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem 0; color: #1e4663;">⚡ MÓDULO 3: JavaScript Fundamental e Interactividad (12 horas)</h4>
+            <div class="lista-ejercicios">
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 9 (3h)</span> <strong>Manipulación del DOM:</strong> Cree una lista de tareas (To-Do List) interactiva que permita: agregar tareas, marcar como completadas, eliminar tareas, filtrar tareas (todas/pendientes/completadas). Almacene las tareas en localStorage.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 10 (3h)</span> <strong>Eventos y formularios dinámicos:</strong> Desarrolle un formulario de registro con validación en tiempo real (JavaScript). Muestre mensajes de error debajo de cada campo. Deshabilite el botón de envío hasta que todos los campos sean válidos. Incluya un preview de los datos ingresados.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 11 (3h)</span> <strong>Consumo de APIs con Fetch:</strong> Consuma una API pública (ej. JSONPlaceholder, PokéAPI, o una API de clima). Muestre los datos en tarjetas interactivas. Implemente paginación o búsqueda. Maneje estados de carga y errores (try/catch).</div>
+                <div class="codigo-ejemplo">
+                    // Ejemplo de fetch con async/await
+                    async function fetchData() {
+                        try {
+                            const response = await fetch('https://api.example.com/data');
+                            const data = await response.json();
+                            renderCards(data);
+                        } catch (error) {
+                            console.error('Error:', error);
+                        }
+                    }
+                </div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 12 (3h)</span> <strong>Programación asíncrona:</strong> Implemente un carrusel de imágenes con temporizador (setInterval). Cree un contador regresivo interactivo. Utilice Promises y async/await para simular carga de datos con retardo (setTimeout).</div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem 0; color: #1e4663;">⚛️ MÓDULO 4: Frameworks Front-End (React / Vue) (14 horas)</h4>
+            <div class="lista-ejercicios">
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 13 (4h)</span> <strong>Introducción a React:</strong> Configure un proyecto con Vite + React. Cree componentes funcionales: Header, Footer, Card, Button. Pase datos mediante props. Implemente estado con useState. Cree una aplicación de contador y una lista de elementos con map().</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 14 (5h)</span> <strong>Componentes con estado y efectos:</strong> Desarrolle un carrito de compras simple en React. Gestione el estado global con Context API o Redux Toolkit (básico). Implemente useEffect para consumir una API de productos. Agregue funcionalidades: agregar/quitar productos, calcular total.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 15 (5h)</span> <strong>Enrutamiento y formularios en React:</strong> Agregue React Router DOM para navegación entre páginas (Home, Productos, Contacto, Carrito). Cree formularios controlados con useState. Implemente validaciones básicas.</div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem 0; color: #1e4663;">♿ MÓDULO 5: Accesibilidad y Buenas Prácticas (6 horas)</h4>
+            <div class="lista-ejercicios">
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 16 (3h)</span> <strong>Auditoría de accesibilidad:</strong> Tome una página web existente y realice una auditoría de accesibilidad usando Lighthouse y WAVE. Identifique problemas (contraste de color, texto alternativo en imágenes, estructura de encabezados, navegación por teclado). Corrija al menos 10 problemas documentando los cambios.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 17 (3h)</span> <strong>Implementación de ARIA:</strong> Mejore un componente interactivo (menú desplegable, modal, pestañas) agregando atributos ARIA (<code>aria-label</code>, <code>aria-expanded</code>, <code>role</code>, etc.). Pruebe la navegación solo con teclado (Tab, Enter, Esc) y con lector de pantalla (NVDA o VoiceOver).</div>
+            </div>
+
+            <h4 style="margin: 1rem 0 0.5rem 0; color: #1e4663;">📦 MÓDULO 6: Optimización y Despliegue (6 horas)</h4>
+            <div class="lista-ejercicios">
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 18 (3h)</span> <strong>Optimización de rendimiento:</strong> Analice una aplicación front-end con Lighthouse. Implemente mejoras: lazy loading de imágenes, minificación de CSS/JS, compresión de assets, uso de formatos modernos (WebP). Mida la mejora en el puntaje de rendimiento.</div>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Ejercicio 19 (3h)</span> <strong>Despliegue en la nube:</strong> Despliegue una aplicación front-end estática en Netlify, Vercel o GitHub Pages. Configure despliegue continuo desde un repositorio de GitHub. Obtenga una URL pública y compártala con sus compañeros.</div>
+            </div>
+
+            <p><strong>Ambiente requerido:</strong> Laboratorio de informática con VS Code (o editor similar), navegador web, Node.js instalado, cuenta en GitHub, acceso a internet.</p>
+            <p><strong>Estrategias o técnicas didácticas activas:</strong> Aprendizaje basado en proyectos (ABP), pair programming, gamificación, código en vivo, retos semanales.</p>
+            <p><strong>Materiales de formación:</strong> Computadores, editores de código, navegador DevTools, documentación oficial (MDN, React.dev), repositorios de ejemplo.</p>
+            <div class="importante"><strong>¡Importante!</strong> En apropiación se recolectan TODAS las evidencias descritas. Cada ejercicio genera una evidencia evaluable (código funcional, capturas, informes).</div>
+        </div>
+    </div>
+    
+    <!-- 3.4 Actividades de Transferencia del Conocimiento (20 horas) -->
+    <div class="subseccion">
+        <h3>3.4 Actividades de Transferencia del Conocimiento (20 horas)</h3>
+        <div class="card-actividad">
+            <div class="lista-ejercicios">
+                <p><strong>📌 PROYECTO INTEGRADOR DE TRANSFERENCIA (20 horas):</strong></p>
+                <div class="ejercicio-item"><span class="badge-ejercicio">Proyecto Final (20h)</span> <strong>Desarrollo de Front-End completo para el proyecto formativo:</strong> Con base en el proyecto "Desarrollo de un software integrador de tecnologías..." (código 2491579), y los diseños proporcionados por el instructor, desarrolle el front-end completo de una de las siguientes aplicaciones (asignada por el instructor):</div>
+                <div class="ejercicio-item"><strong>Opción A - Sistema de gestión de inventarios y pedidos:</strong> Dashboard con métricas, listado de productos, formulario para agregar/editar productos, carrito de compras simulado, historial de pedidos, panel de administración de usuarios.</div>
+                <div class="ejercicio-item"><strong>Opción B - Plataforma de gestión de citas médicas:</strong> Calendario interactivo, formulario de registro de pacientes, lista de citas, panel para médicos, notificaciones en tiempo real (simuladas).</div>
+                <div class="ejercicio-item"><strong>Opción C - Sistema de gestión académica para colegio:</strong> Panel de notas, asistencia, horarios de clases, portal para estudiantes, portal para profesores, generación de reportes.</div>
+                
+                <p><strong>Requisitos técnicos del proyecto integrador:</strong></p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>✅ Implementar HTML5 semántico y accesible (WCAG nivel AA mínimo).</li>
+                    <li>✅ Diseño completamente responsivo (mobile-first) con CSS Grid y Flexbox.</li>
+                    <li>✅ Al menos 5 componentes reutilizables (botones, tarjetas, modales, formularios).</li>
+                    <li>✅ Uso de JavaScript moderno (ES6+) para interactividad.</li>
+                    <li>✅ Consumo de API simulada o real (JSON Server o API propia).</li>
+                    <li>✅ Framework front-end (React o Vue) para la interfaz principal.</li>
+                    <li>✅ Gestión de estado (Context API o similar).</li>
+                    <li>✅ Enrutamiento para navegación entre vistas.</li>
+                    <li>✅ Formularios con validación y manejo de errores.</li>
+                    <li>✅ Código versionado en GitHub con commits semánticos.</li>
+                    <li>✅ Despliegue en plataforma cloud (Netlify/Vercel).</li>
+                    <li>✅ Documentación técnica del front-end (README, estructura de componentes, guía de estilos).</li>
+                </ul>
+                
+                <div class="ejercicio-item" style="margin-top: 1rem;"><span class="badge-ejercicio">Sustentación</span> <strong>Presentación y defensa:</strong> Cada equipo (o aprendiz individual) presentará el proyecto front-end al instructor y a los compañeros, demostrando funcionalidades, explicando decisiones técnicas y mostrando el código. Se evaluará calidad del código, creatividad, cumplimiento de requisitos y habilidades de comunicación.</div>
+            </div>
+            <p><strong>Ambiente requerido:</strong> Laboratorio de informática, repositorio GitHub, plataforma de despliegue (Netlify/Vercel).</p>
+            <p><strong>Estrategias o técnicas didácticas activas:</strong> Aprendizaje basado en proyectos (ABP), simulación laboral, metodología ágil (SCRUM), code review.</p>
+            <div class="importante"><strong>¡Importante!</strong> El proyecto integrador constituye la evidencia principal de transferencia. Debe ser entregado en su totalidad y sustentado ante el instructor.</div>
+        </div>
+    </div>
+    
+    <!-- 4. PLANTEAMIENTO DE EVIDENCIAS DE APRENDIZAJE -->
+    <div class="seccion">
+        <h2>4. PLANTEAMIENTO DE EVIDENCIAS DE APRENDIZAJE PARA LA EVALUACIÓN EN EL PROCESO FORMATIVO</h2>
+    </div>
+    <p><em>Referencia: Técnicas e instrumentos de evaluación según GFPI-G-046 Versión 1.</em></p>
+    
+    <h4 style="margin-top: 1rem; color: #1e4663;">Evidencias de la Fase de Apropiación (58 horas - 19 ejercicios)</h4>
+    <table>
+        <thead>
+            <tr><th>Fase del proyecto</th><th>Actividad del proyecto</th><th>Evidencias de Aprendizaje</th><th>Criterios de Evaluación</th><th>Técnicas e Instrumentos</th></tr>
+        </thead>
+        <tbody>
+            <tr><td rowspan="2">Ejecución</td><td rowspan="2">Codificar módulos del software</td>
+                <td><strong>Evidencias de Conocimiento:</strong> Cuestionarios de autoevaluación, informe de auditoría de accesibilidad, documentación técnica de componentes.</td>
+                <td>Demuestra comprensión de HTML5 semántico, CSS avanzado, JavaScript moderno y framework front-end. Identifica problemas de accesibilidad y propone soluciones según WCAG.</td>
+                <td><strong>Técnica:</strong> Análisis de producción.<br><strong>Instrumento:</strong> Rúbrica analítica, lista de cotejo.</td>
+            </tr>
+            <tr>
+                <td><strong>Evidencias de Desempeño:</strong> Ejercicios prácticos (1-19) que incluyen: layouts responsivos, componentes interactivos, consumo de APIs, aplicación React/Vue funcional.</td>
+                <td>Los ejercicios cumplen con los requisitos técnicos específicos. El código es limpio, estructurado y sigue estándares. Las interfaces son responsivas, accesibles y funcionales.</td>
+                <td><strong>Técnica:</strong> Observación estructurada, análisis de código.<br><strong>Instrumento:</strong> Lista de verificación por ejercicio, rúbrica de calidad de código.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h4 style="margin-top: 1rem; color: #1e4663;">Evidencias de la Fase de Transferencia (20 horas - Proyecto Integrador)</h4>
+    <table>
+        <thead>
+            <tr><th>Fase del proyecto</th><th>Actividad del proyecto</th><th>Evidencias de Aprendizaje</th><th>Criterios de Evaluación</th><th>Técnicas e Instrumentos</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Ejecución</td><td>Codificar módulos del software</td>
+                <td><strong>Evidencia de Producto:</strong> Front-end completo desplegado en plataforma cloud (Netlify/Vercel) + repositorio GitHub con código fuente y documentación.<br><strong>Evidencia de Desempeño:</strong> Sustentación oral del proyecto (15-20 minutos).</td>
+                <td>La aplicación front-end cumple con todos los requisitos funcionales y técnicos. El diseño es responsivo y accesible. El código está bien estructurado y documentado. La sustentación demuestra dominio técnico y capacidad de argumentación.</td>
+                <td><strong>Técnica:</strong> Evaluación de proyecto, simulación (sustentación).<br><strong>Instrumento:</strong> Rúbrica holística para proyecto front-end, lista de cotejo para sustentación.</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="importante">
+        <strong>Resumen de evidencias:</strong> Esta guía contempla la recolección de <strong>21 evidencias evaluables</strong> (19 ejercicios de apropiación + 1 proyecto integrador + 1 sustentación). Cada evidencia está alineada con el Resultado de Aprendizaje "Crear componentes front-end del software de acuerdo con el diseño".
+    </div>
+
+    <!-- 5. GLOSARIO DE TÉRMINOS (ampliado front-end) -->
+    <div class="seccion">
+        <h2>5. GLOSARIO DE TÉRMINOS</h2>
+    </div>
+    <div class="glosario">
+        <p><strong>HTML5 (HyperText Markup Language):</strong> Lenguaje de marcado para estructurar contenido web. La versión 5 incorpora etiquetas semánticas, APIs multimedia y almacenamiento local.</p>
+        <p><strong>CSS3 (Cascading Style Sheets):</strong> Lenguaje para describir la presentación visual de documentos HTML. CSS3 introduce módulos como Flexbox, Grid, animaciones y media queries.</p>
+        <p><strong>JavaScript (ES6+):</strong> Lenguaje de programación que permite agregar interactividad a las páginas web. ES6 (ECMAScript 2015) introdujo arrow functions, clases, promesas, async/await, let/const.</p>
+        <p><strong>React:</strong> Librería JavaScript de código abierto para construir interfaces de usuario basadas en componentes declarativos y reutilizables.</p>
+        <p><strong>Vue.js:</strong> Framework progresivo de JavaScript para construir interfaces de usuario, conocido por su curva de aprendizaje suave y alta flexibilidad.</p>
+        <p><strong>Responsive Design:</strong> Enfoque de diseño web que busca que las interfaces se adapten automáticamente a diferentes tamaños de pantalla y dispositivos.</p>
+        <p><strong>Flexbox:</strong> Modelo de diseño CSS unidimensional que permite distribuir espacios y alinear elementos dentro de un contenedor de manera eficiente.</p>
+        <p><strong>CSS Grid:</strong> Sistema de diseño bidimensional (filas y columnas) que facilita la creación de layouts complejos y alineados.</p>
+        <p><strong>DOM (Document Object Model):</strong> Representación en árbol de un documento HTML que permite a JavaScript acceder y modificar elementos, atributos y estilos.</p>
+        <p><strong>API (Application Programming Interface):</strong> Conjunto de reglas y protocolos que permite la comunicación entre diferentes aplicaciones o servicios.</p>
+        <p><strong>Fetch API:</strong> Interfaz moderna de JavaScript para realizar peticiones HTTP asíncronas y consumir recursos de servidores externos.</p>
+        <p><strong>WCAG (Web Content Accessibility Guidelines):</strong> Pautas internacionales para hacer que el contenido web sea accesible para personas con discapacidades.</p>
+        <p><strong>ARIA (Accessible Rich Internet Applications):</strong> Conjunto de atributos que mejoran la accesibilidad de componentes dinámicos y complejos.</p>
+        <p><strong>SPA (Single Page Application):</strong> Aplicación web que carga una sola página HTML y actualiza dinámicamente el contenido en respuesta a interacciones del usuario.</p>
+        <p><strong>Node.js:</strong> Entorno de ejecución de JavaScript del lado del servidor, utilizado comúnmente para herramientas de desarrollo front-end.</p>
+        <p><strong>npm (Node Package Manager):</strong> Gestor de paquetes para JavaScript que permite instalar y gestionar dependencias de proyectos front-end.</p>
+    </div>
+
+    <!-- 6. REFERENTES BIBLIOGRÁFICOS -->
+    <div class="seccion">
+        <h2>6. REFERENTES BIBLIOGRÁFICOS</h2>
+    </div>
+    <ul style="margin-left: 1.8rem; line-height: 1.6;">
+        <li>Flanagan, D. (2020). <em>JavaScript: The Definitive Guide</em> (7ª ed.). O'Reilly Media.</li>
+        <li>Duckett, J. (2014). <em>HTML & CSS: Design and Build Websites</em>. Wiley.</li>
+        <li>Haverbeke, M. (2018). <em>Eloquent JavaScript: A Modern Introduction to Programming</em> (3ª ed.). No Starch Press.</li>
+        <li>Banks, A., & Porcello, E. (2020). <em>Learning React: Modern Patterns for Developing React Apps</em> (2ª ed.). O'Reilly Media.</li>
+        <li>W3C. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. Recuperado de <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank">https://www.w3.org/WAI/standards-guidelines/wcag/</a></li>
+        <li>MDN Web Docs. (2024). <em>Recursos para desarrolladores web</em>. Mozilla. Recuperado de <a href="https://developer.mozilla.org/es/" target="_blank">https://developer.mozilla.org/es/</a></li>
+        <li>React Documentation. (2024). <em>React Official Docs</em>. Recuperado de <a href="https://react.dev/" target="_blank">https://react.dev/</a></li>
+        <li>Vue.js Documentation. (2024). <em>Vue.js Guide</em>. Recuperado de <a href="https://vuejs.org/guide/introduction.html" target="_blank">https://vuejs.org/</a></li>
+        <li>SENA (2023). Guía de Gestión Curricular GFPI-G-046 Versión 1. Dirección de Formación Profesional.</li>
+        <li>Proyecto Formativo SENA: "Desarrollo de un software integrador de tecnologías..." (Código 2491579).</li>
+        <li>Biblioteca SENA: <a href="http://biblioteca.sena.edu.co/" target="_blank">http://biblioteca.sena.edu.co/</a></li>
+    </ul>
+
+    <!-- 7. CONTROL DEL DOCUMENTO -->
+    <div class="seccion">
+        <h2>7. CONTROL DEL DOCUMENTO</h2>
+    </div>
+    <table>
+        <thead><tr><th>Nombre</th><th>Cargo</th><th>Dependencia</th><th>Fecha</th></tr></thead>
+        <tbody>
+            <tr><td><strong>JOSÉ GERMÁN ESTRADA CLAVIJO</strong></td><td>Instructor Técnico</td><td>Centro de Procesos Industriales y de Construcción - Regional Caldas</td><td>DD/MM/AAAA</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 8. CONTROL DE CAMBIOS -->
+    <div class="seccion">
+        <h2>8. CONTROL DE CAMBIOS</h2>
+    </div>
+    <table>
+        <thead><tr><th>Nombre</th><th>Cargo</th><th>Dependencia</th><th>Fecha</th><th>Razón del Cambio</th></tr></thead>
+        <tbody>
+            <tr><td>JOSÉ GERMÁN ESTRADA CLAVIJO</td><td>Instructor</td><td>Centro de Procesos Industriales y de Construcción</td><td>DD/MM/AAAA</td><td>Versión completa de la guía "Creación de componentes Front-End" con duración de 96 horas, incluyendo 19 ejercicios de apropiación, 1 proyecto integrador y actividades de reflexión/contextualización. Tecnologías: HTML5, CSS3, JavaScript, React/Vue, accesibilidad, despliegue cloud.</td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        <p>Formato GFPI-F-135 Versión 4 – Guía de Aprendizaje de 96 horas para la competencia "DESARROLLAR LA SOLUCIÓN DE SOFTWARE" (Resultado: Crear componentes Front-End). Totalmente alineada con lineamientos SENA, proyecto formativo 2491579 y buenas prácticas de desarrollo front-end.</p>
+        <p>© Servicio Nacional de Aprendizaje (SENA) - Formación Profesional Integral | Centro de Procesos Industriales y de Construcción - Regional Caldas</p>
+        <p class="firma-instructor">Instructor responsable: JOSÉ GERMÁN ESTRADA CLAVIJO</p>
+        <p><strong>Resumen de la guía:</strong> 96 horas | 19 ejercicios prácticos + 1 proyecto integrador | Tecnologías: HTML5, CSS3, JavaScript, React/Vue, APIs, Accesibilidad, Despliegue Cloud</p>
+    </footer>
+</div>
+</body>
+</html>

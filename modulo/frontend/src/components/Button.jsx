@@ -1,0 +1,11 @@
+export default function Button({ children, onClick, variant = 'primary', type = 'button', className = '' }) {
+  return (
+    <button
+      type={type}
+      className={`btn btn-${variant} ${className}`}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  );
+}
